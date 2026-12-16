@@ -1,30 +1,51 @@
-# 2D Game Starter
+# Wriggle
 
-A small C# game foundation using raylib for windowing, input, rendering, and audio, with Dear ImGui for development tools.
+A small 2D game engine for C#, built on [raylib-cs](https://github.com/raylib-cs/raylib-cs) and Dear ImGui. You get scenes, input bindings, a debug overlay, and optional modules for effects, physics and sound.
 
-## Run
+## Install
+
+Paste this into a terminal (Linux or macOS; on Windows use WSL):
 
 ```bash
-dotnet run
+curl -fsSL https://raw.githubusercontent.com/Ibi-bit/Wriggle/master/install.sh | bash
 ```
 
-The default window settings are defined in `Core/GameConfig.cs`. On first run, `gameconfig.json` is written next to the executable; edit it to adjust the window size, title, VSync, and debug window visibility.
+It asks you:
 
-For automated screenshots, set `GAME_SHOT_PATH` and optionally `GAME_SHOT_FRAME` (defaults to frame 120). The game saves the screenshot after the selected frame and continues running.
+- what your project is called
+- which folder to put it in
+- the window title and size
+- which optional modules you want
+- whether to run the game straight away
 
-## Start Building
+Then it creates the project, downloads the modules, builds it and (if you said yes) opens it. You need `git`; if you don't have the .NET SDK it offers to install it for you.
 
-`Scenes/GameScene.cs` is the empty starting scene. Put game state and frame updates in `Update`, world drawing in `Draw`, and optional scene-specific ImGui controls in `DrawDebugUI`. Use `OnEnter` and `OnExit` to load and release scene resources.
+## Make something
 
-To add a scene, subclass `Scene` and register a factory in `Core/Game.cs`:
+Open `Scenes/GameScene.cs`. It's a working scene with a square you can move, and it's commented to explain what goes where. The short version:
+
+| I want to... | It goes in |
+|---|---|
+| Remember something between frames (health, score, position) | a variable at the top of the scene |
+| Load an image or sound, set starting values, pick keys | `OnEnter` |
+| Move things, read input, check collisions | `Update` |
+| Put something on the screen | `Draw` |
+| Add a slider or button for tweaking while I test | `DrawDebugUI` |
+| Unload what I loaded | `OnExit` |
+
+Run your game with `dotnet run`.
+
+### Adding another scene
+
+Subclass `Scene` and register it in `Core/Game.cs`:
 
 ```csharp
 _scenes.Register<PauseScene>(static () => new PauseScene());
 ```
 
-Request transitions from a scene with `Scenes.ChangeTo<PauseScene>()`. Transitions are applied by the main loop after the current scene's update.
+Then switch to it from any scene with `Scenes.ChangeTo<PauseScene>()`.
 
-## Development Controls
+## Development controls
 
 | Input | Action |
 |-------|--------|
@@ -32,32 +53,46 @@ Request transitions from a scene with `Scenes.ChangeTo<PauseScene>()`. Transitio
 | `F2` | Toggle the debug window |
 | `F10` | Save a screenshot next to the executable |
 
-The debug window shows frame timing, window dimensions, mouse position, and scene-specific controls. Add project-wide development tools to `UI/DebugUI.cs`.
+For automated screenshots, set `GAME_SHOT_PATH` and optionally `GAME_SHOT_FRAME` (defaults to frame 120).
 
-## Project Layout
+## Project layout
 
 ```text
 Program.cs            Entry point
-Core/                 Game loop, settings, base scene, scene manager
-Modules/              Git submodules: reusable core plus optional effects and physics
-Scenes/               Starting point for game scenes
+Core/                 Game loop and settings
+Scenes/               Your game's scenes
 UI/DebugUI.cs         ImGui development overlay and shortcuts
-Content/              Runtime assets, copied to the build output
+Content/              Images, sounds, fonts; copied to the build output
+Modules/              Engine modules, as git submodules
 ```
 
-Files in `Content/` are copied beside the executable. Load them from `AppContext.BaseDirectory`, for example with `Path.Combine(AppContext.BaseDirectory, "Content", "textures", "background.png")`.
+Window defaults live in `Core/GameConfig.cs`. On first run, `gameconfig.json` is written next to the executable and read from then on.
 
-## Dependencies
+## Modules
 
-`Raylib-cs` is pinned to 7.0.1 and `rlImgui-cs` to 3.2.0. Keep these versions compatible because the ImGui backend depends on raylib's native ABI.
+| Module | What it does | Enable in the `.csproj` |
+|---|---|---|
+| [Wriggle.Core](https://github.com/Ibi-bit/Wriggle.Core) | Scenes and input bindings | always on |
+| [Wriggle.VisualEffects](https://github.com/Ibi-bit/Wriggle.VisualEffects) | Sprite sheets, effects, explosions | `UseWriggleVisualEffects` |
+| [Wriggle.Physics](https://github.com/Ibi-bit/Wriggle.Physics) | Physics bodies, destructible terrain, area effects | `UseWrigglePhysics` |
+| [Wriggle.Sound](https://github.com/Ibi-bit/Wriggle.Sound) | 2D sound propagation: rooms, doorways, walls (Linux x64; BASS needs a licence for commercial games) | `UseWriggleSound` |
 
-## Optional modules
+The installer does this for you. To turn one on later, add the submodule and set its property to `true` at the top of the first `<PropertyGroup>`:
 
-The template includes these Git submodules:
+```bash
+git submodule add https://github.com/Ibi-bit/Wriggle.Physics.git Modules/Wriggle.Physics
+```
 
-- `Wriggle.Core` provides scene lifecycle and input bindings and is included by default.
-- `Wriggle.VisualEffects` provides reusable Raylib effects. Enable it with `dotnet build -p:UseWriggleVisualEffects=true`.
-- `Wriggle.Physics` provides the current Wriggle physics source. Enable it with `dotnet build -p:UseWrigglePhysics=true` in a project that supplies the documented terrain and character contracts.
-- `Wriggle.Sound` provides 2D sound propagation: rooms, doorways, walls and stereo. Enable it with `dotnet build -p:UseWriggleSound=true` and see `Modules/Wriggle.Sound/README.md` for usage (Linux x64; BASS needs a licence for commercial games).
+```xml
+<UseWrigglePhysics>true</UseWrigglePhysics>
+```
 
-Clone with submodules using `git clone --recurse-submodules`.
+## Working on the engine itself
+
+```bash
+git clone --recurse-submodules https://github.com/Ibi-bit/Wriggle.git
+cd Wriggle
+dotnet run
+```
+
+`Raylib-cs` is pinned to 7.0.1 and `rlImgui-cs` to 3.2.0. Keep these versions compatible, because the ImGui backend depends on raylib's native ABI.

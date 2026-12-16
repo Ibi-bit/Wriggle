@@ -8,6 +8,8 @@
     <RootNamespace>My2DGame</RootNamespace>
     <AssemblyName>My2DGame</AssemblyName>
     <Version>0.1.0</Version>
+    <!-- Lets the game run on a newer .NET if 8 itself isn't installed. -->
+    <RollForward>Major</RollForward>
     <InvariantGlobalization>true</InvariantGlobalization>
     <AllowUnsafeBlocks Condition="'$(UseWrigglePhysics)' == 'true'">true</AllowUnsafeBlocks>
   </PropertyGroup>
