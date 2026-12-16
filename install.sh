@@ -19,6 +19,7 @@ main() {
     command -v git  >/dev/null || die "git isn't installed. Get it from https://git-scm.com/downloads then run this again."
     command -v curl >/dev/null || die "curl isn't installed. Install it, then run this again."
     command -v tar  >/dev/null || die "tar isn't installed. Install it, then run this again."
+    dotnet_cmd=dotnet
     ensure_dotnet
 
     local name dir title width height
@@ -26,7 +27,7 @@ main() {
         ask name "Project name" "MyGame"
         if [[ ! $name =~ ^[A-Za-z][A-Za-z0-9_]*$ ]]; then
             echo "  Use letters, numbers and _ only, starting with a letter (e.g. SpaceWorms)."
-        elif [[ " game scene scenes core ui program system raylib raylib_cs wriggle imguinet rlimgui_cs content modules abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using virtual void volatile while " == *" $(lower "$name") "* ]]; then
+        elif [[ " gameconfig debugui gamescene scenemanager color random path file vector2 controller inputbinding imgui math game scene scenes core ui program system raylib raylib_cs wriggle imguinet rlimgui_cs content modules abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using virtual void volatile while " == *" $(lower "$name") "* ]]; then
             echo "  '$name' clashes with a name used by C# or the engine. Try another."
         else
             break
@@ -36,6 +37,7 @@ main() {
     while true; do
         ask dir "Folder to create it in" "$PWD/$name"
         [[ $dir == "~" || $dir == "~/"* ]] && dir="$HOME${dir:1}"
+        command -v cygpath >/dev/null && dir=$(cygpath -u "$dir")
         [[ $dir == /* ]] || dir="$PWD/$dir"
         if [[ -e $dir ]] && { [[ ! -d $dir ]] || [[ -n $(ls -A "$dir") ]]; }; then
             echo "  $dir already exists and isn't empty. Pick another."
@@ -53,7 +55,7 @@ main() {
     local modules=(Core)
     confirm "Add VisualEffects (sprite animation, explosions)?" n && modules+=(VisualEffects)
     confirm "Add Physics (bodies, destructible terrain)?" n && modules+=(Physics)
-    confirm "Add Sound (2D sound propagation; Linux x64, BASS needs a licence to sell your game)?" n && modules+=(Sound)
+    [[ $(uname -sm) == "Linux x86_64" ]] && confirm "Add Sound (2D sound propagation; Linux x64, BASS needs a licence to sell your game)?" n && modules+=(Sound)
 
     echo
     local run_now=n
@@ -68,7 +70,7 @@ main() {
         curl -fsSL "https://codeload.github.com/$repo/tar.gz/refs/heads/$branch" | tar -xzf - -C "$dir" --strip-components=1
     fi
     cd "$dir"
-    rm -rf install.sh .gitmodules Modules README.md
+    rm -rf install.sh install.ps1 .gitmodules Modules README.md
 
     step "Setting up $name"
     local file content
@@ -121,7 +123,7 @@ README
     dotnet build --nologo -v quiet || die "The project was created in $dir but didn't build. The error is above."
 
     printf '\n  \033[1;32mDone!\033[0m %s is in %s\n\n' "$name" "$dir"
-    printf '    cd %q\n    dotnet run\n\n  Then open Scenes/GameScene.cs and start changing things.\n\n' "$dir"
+    printf '    cd %q\n    %s run\n\n  Then open Scenes/GameScene.cs and start changing things.\n\n' "$dir" "$dotnet_cmd"
 
     if [[ $run_now == y ]]; then
         dotnet run --no-build
@@ -162,7 +164,8 @@ replace() {
     local content
     content=$(<"$1")
     [[ $content == *"$2"* ]] || die "Couldn't find '$2' in $1. Please report this."
-    printf '%s\n' "${content/"$2"/"$3"}" > "$1"
+    # Split and rejoin: ${var/a/b} treats quotes and & differently across bash versions.
+    printf '%s%s%s\n' "${content%%"$2"*}" "$3" "${content#*"$2"}" > "$1"
 }
 
 ensure_dotnet() {
@@ -173,11 +176,12 @@ ensure_dotnet() {
     echo "  Wriggle needs the .NET SDK (8 or newer), and you don't have it."
     confirm "Install it now into ~/.dotnet? (no admin rights needed)" y \
         || die "No problem. Install it from https://dotnet.microsoft.com/download then run this again."
-    step "Installing .NET 8"
+    step "Installing .NET"
+    dotnet_cmd="$HOME/.dotnet/dotnet"
     local script
     script=$(mktemp)
     curl -fsSL https://dot.net/v1/dotnet-install.sh -o "$script"
-    bash "$script" --channel 8.0 --install-dir "$HOME/.dotnet"
+    bash "$script" --channel LTS --install-dir "$HOME/.dotnet"
     rm -f "$script"
     export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH"
     command -v dotnet >/dev/null || die ".NET didn't install properly. Get it from https://dotnet.microsoft.com/download"
