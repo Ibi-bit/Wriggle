@@ -4,10 +4,16 @@ A small 2D game engine for C#, built on [raylib-cs](https://github.com/raylib-cs
 
 ## Install
 
-Paste this into a terminal (Linux or macOS; on Windows use WSL):
+**Mac or Linux**, paste into a terminal:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Ibi-bit/Wriggle/master/install.sh | bash
+```
+
+**Windows**, paste into PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/Ibi-bit/Wriggle/master/install.ps1 | iex
 ```
 
 It asks you:
@@ -22,7 +28,7 @@ Then it creates the project, downloads the modules, builds it and (if you said y
 
 ## Make something
 
-Open `Scenes/GameScene.cs`. It's a working scene with a square you can move, and it's commented to explain what goes where. The short version:
+Open `Scenes/GameScene.cs`. It's a working scene with a square you can move. Guides for everything are on the **[wiki](https://github.com/Ibi-bit/Wriggle/wiki)**. The short version of what goes where:
 
 | I want to... | It goes in |
 |---|---|
