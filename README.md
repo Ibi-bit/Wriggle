@@ -81,7 +81,8 @@ Window defaults live in `Core/GameConfig.cs`. On first run, `gameconfig.json` is
 | [Wriggle.Core](https://github.com/Ibi-bit/Wriggle.Core) | Scenes and input bindings | always on |
 | [Wriggle.VisualEffects](https://github.com/Ibi-bit/Wriggle.VisualEffects) | Sprite sheets, effects, explosions | `UseWriggleVisualEffects` |
 | [Wriggle.Physics](https://github.com/Ibi-bit/Wriggle.Physics) | Physics bodies, destructible terrain, area effects | `UseWrigglePhysics` |
-| [Wriggle.Sound](https://github.com/Ibi-bit/Wriggle.Sound) | 2D sound propagation: rooms, doorways, walls (Linux x64; BASS needs a licence for commercial games) | `UseWriggleSound` |
+| [Wriggle.Sound](https://github.com/Ibi-bit/Wriggle.Sound) | 2D sound propagation: rooms, doorways, walls, stereo (tested on Linux x64) | `UseWriggleSound` |
+| [Wriggle.Footsteps](https://github.com/Ibi-bit/Wriggle.Footsteps) | Footstep sounds by floor material; needs Wriggle.Sound | `UseWriggleFootsteps` |
 
 The installer does this for you. To turn one on later, add the submodule and set its property to `true` at the top of the first `<PropertyGroup>`:
 

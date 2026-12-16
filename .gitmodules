@@ -10,3 +10,6 @@
 [submodule "Modules/Wriggle.Sound"]
 	path = Modules/Wriggle.Sound
 	url = https://github.com/Ibi-bit/Wriggle.Sound.git
+[submodule "Modules/Wriggle.Footsteps"]
+	path = Modules/Wriggle.Footsteps
+	url = https://github.com/Ibi-bit/Wriggle.Footsteps.git

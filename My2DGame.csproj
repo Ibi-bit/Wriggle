@@ -12,6 +12,7 @@
     <RollForward>Major</RollForward>
     <InvariantGlobalization>true</InvariantGlobalization>
     <AllowUnsafeBlocks Condition="'$(UseWrigglePhysics)' == 'true'">true</AllowUnsafeBlocks>
+    <AllowUnsafeBlocks Condition="'$(UseWriggleSound)' == 'true'">true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
@@ -31,9 +32,10 @@
 
   <ItemGroup Condition="'$(UseWriggleSound)' == 'true'">
     <PackageReference Include="ILGPU" Version="1.5.3" />
-    <PackageReference Include="ManagedBass" Version="4.0.2" />
-    <Content Include="Modules/Wriggle.Sound/footsteps/**/*" Link="Content/audio/footsteps/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="Modules/Wriggle.Sound/libs/linux-x64/libbass.so" Link="libbass.so" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseWriggleFootsteps)' == 'true'">
+    <Content Include="Modules/Wriggle.Footsteps/footsteps/**/*" Link="Content/audio/footsteps/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
@@ -45,6 +47,9 @@
     <Compile Remove="Modules/Wriggle.Sound/**/*.cs" />
     <Compile Include="Modules/Wriggle.Sound/Sound/**/*.cs"
              Condition="'$(UseWriggleSound)' == 'true'" />
+    <Compile Remove="Modules/Wriggle.Footsteps/**/*.cs" />
+    <Compile Include="Modules/Wriggle.Footsteps/Footsteps/**/*.cs"
+             Condition="'$(UseWriggleFootsteps)' == 'true'" />
     <Compile Include="Modules/Wriggle.VisualEffects/**/*.cs"
              Condition="'$(UseWriggleVisualEffects)' == 'true'" />
     <Compile Include="Modules/Wriggle.Physics/**/*.cs"
