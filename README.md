@@ -51,6 +51,15 @@ _scenes.Register<PauseScene>(static () => new PauseScene());
 
 Then switch to it from any scene with `Scenes.ChangeTo<PauseScene>()`.
 
+## Examples
+
+Small finished games you can clone, run and pick apart.
+
+| [Pong](https://github.com/Ibi-bit/Wriggle.Example.Pong) | [Platformer](https://github.com/Ibi-bit/Wriggle.Example.Platformer) | [Destruction](https://github.com/Ibi-bit/Wriggle.Example.Destruction) |
+|---|---|---|
+| ![Pong](https://raw.githubusercontent.com/Ibi-bit/Wriggle.Example.Pong/master/screenshot.png) | ![Platformer](https://raw.githubusercontent.com/Ibi-bit/Wriggle.Example.Platformer/master/screenshot.png) | ![Destruction](https://raw.githubusercontent.com/Ibi-bit/Wriggle.Example.Destruction/master/screenshot.png) |
+| Scenes and input | Camera and collisions | Physics and effects |
+
 ## Development controls
 
 | Input | Action |
