@@ -55,7 +55,10 @@ main() {
     local modules=(Core)
     confirm "Add VisualEffects (sprite animation, explosions)?" n && modules+=(VisualEffects)
     confirm "Add Physics (bodies, destructible terrain)?" n && modules+=(Physics)
-    [[ $(uname -sm) == "Linux x86_64" ]] && confirm "Add Sound (2D sound propagation; Linux x64, BASS needs a licence to sell your game)?" n && modules+=(Sound)
+    if confirm "Add Sound (2D sound propagation; only tested on Linux so far)?" n; then
+        modules+=(Sound)
+        confirm "Add Footsteps (footstep sounds by floor material)?" n && modules+=(Footsteps)
+    fi
 
     echo
     local run_now=n
