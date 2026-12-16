@@ -58,5 +58,6 @@ The template includes these Git submodules:
 - `Wriggle.Core` provides scene lifecycle and input bindings and is included by default.
 - `Wriggle.VisualEffects` provides reusable Raylib effects. Enable it with `dotnet build -p:UseWriggleVisualEffects=true`.
 - `Wriggle.Physics` provides the current Wriggle physics source. Enable it with `dotnet build -p:UseWrigglePhysics=true` in a project that supplies the documented terrain and character contracts.
+- `Wriggle.Sound` provides 2D sound propagation: rooms, doorways, walls and stereo. Enable it with `dotnet build -p:UseWriggleSound=true` and see `Modules/Wriggle.Sound/README.md` for usage (Linux x64; BASS needs a licence for commercial games).
 
 Clone with submodules using `git clone --recurse-submodules`.
