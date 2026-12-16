@@ -62,6 +62,8 @@ public sealed class Game : IDisposable
 
             bool screenshotRequested = _debugUI.ProcessShortcuts();
 
+            // Refresh the named input actions first, so scenes read this frame's input.
+            _scenes.Controller.Update(dt);
             _scenes.Current?.Update(dt);
 
             // Scenes may request a switch/restart during Update — apply it now.
