@@ -30,6 +30,7 @@
   <ItemGroup Condition="'$(UseWriggleSound)' == 'true'">
     <PackageReference Include="ILGPU" Version="1.5.3" />
     <PackageReference Include="ManagedBass" Version="4.0.2" />
+    <Content Include="Modules/Wriggle.Sound/footsteps/**/*" Link="Content/audio/footsteps/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Modules/Wriggle.Sound/libs/linux-x64/libbass.so" Link="libbass.so" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
