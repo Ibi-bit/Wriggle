@@ -32,6 +32,7 @@
 
   <ItemGroup Condition="'$(UseWriggleSound)' == 'true'">
     <PackageReference Include="ILGPU" Version="1.5.3" />
+    <Content Include="Modules/Wriggle.Sound/audio/*.wav" Link="Content/audio/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(UseWriggleFootsteps)' == 'true'">
