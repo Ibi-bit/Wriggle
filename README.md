@@ -58,7 +58,15 @@ Small finished games you can clone, run and pick apart.
 | [Pong](https://github.com/Ibi-bit/Wriggle.Example.Pong) | [Platformer](https://github.com/Ibi-bit/Wriggle.Example.Platformer) | [Destruction](https://github.com/Ibi-bit/Wriggle.Example.Destruction) |
 |---|---|---|
 | ![Pong](https://raw.githubusercontent.com/Ibi-bit/Wriggle.Example.Pong/master/screenshot.png) | ![Platformer](https://raw.githubusercontent.com/Ibi-bit/Wriggle.Example.Platformer/master/screenshot.png) | ![Destruction](https://raw.githubusercontent.com/Ibi-bit/Wriggle.Example.Destruction/master/screenshot.png) |
-| Scenes and input | Camera and collisions | Physics and effects |
+| Scenes and input | Camera and collisions | Physics, effects and sound |
+
+### Watch with sound
+
+Click a picture to open its video.
+
+| Sound propagation | Footsteps | Destructible walls |
+|---|---|---|
+| [![Sound propagation video](https://raw.githubusercontent.com/Ibi-bit/Wriggle.Sound/master/media/sound.png)](https://github.com/Ibi-bit/Wriggle.Sound/blob/master/media/sound.mp4) | [![Footsteps video](https://raw.githubusercontent.com/Ibi-bit/Wriggle.Footsteps/master/media/footsteps.png)](https://github.com/Ibi-bit/Wriggle.Footsteps/blob/master/media/footsteps.mp4) | [![Destructible walls video](https://raw.githubusercontent.com/Ibi-bit/Wriggle.Example.Destruction/master/media/destruction.png)](https://github.com/Ibi-bit/Wriggle.Example.Destruction/blob/master/media/destruction.mp4) |
 
 ## Development controls
 
